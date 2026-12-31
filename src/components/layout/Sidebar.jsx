@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import {
   ArrowLeftRight,
   BarChart3,
+  Landmark,
   LayoutDashboard,
   Lightbulb,
   LogOut,
@@ -17,6 +18,7 @@ const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/transactions', label: 'Transactions', icon: ArrowLeftRight },
   { to: '/budgets', label: 'Budgets', icon: PiggyBank },
+  { to: '/savings-planner', label: 'Savings Planner', icon: Landmark },
   { to: '/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/insights', label: 'Smart Insights', icon: Lightbulb },
   { to: '/settings', label: 'Settings', icon: Settings },

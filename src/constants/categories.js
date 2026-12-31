@@ -15,6 +15,16 @@ export const EXPENSE_CATEGORIES = [
   'Other Expense',
 ];
 
+// Used by the Monthly Savings Planner to separate essential vs non-essential spending
+export const ESSENTIAL_EXPENSE_CATEGORIES = [
+  'Rent & Housing',
+  'Groceries',
+  'Utilities & Bills',
+  'Transport',
+  'Healthcare',
+  'Education',
+];
+
 export const INCOME_CATEGORIES = [
   'Salary',
   'Freelance',

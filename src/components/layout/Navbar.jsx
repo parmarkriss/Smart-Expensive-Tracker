@@ -20,6 +20,7 @@ const PAGE_TITLES = {
   '/dashboard': 'Dashboard',
   '/transactions': 'Transactions',
   '/budgets': 'Budget Management',
+  '/savings-planner': 'Savings Planner',
   '/analytics': 'Analytics & Reports',
   '/insights': 'Smart Insights',
   '/settings': 'Profile & Settings',

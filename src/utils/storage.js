@@ -15,6 +15,8 @@ export function getUserStorageKeys(userId) {
     budgets: `set_budgets_${userId}`,
     notifications: `set_notifications_${userId}`,
     currency: `set_currency_${userId}`,
+    savingsRecords: `set_savings_records_${userId}`,
+    savingsGoal: `set_savings_goal_${userId}`,
   };
 }
 

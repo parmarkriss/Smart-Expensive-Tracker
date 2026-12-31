@@ -106,3 +106,62 @@ export function validateBudgetForm({ category, amount, month }) {
 
   return errors;
 }
+
+// Validate monthly salary input in the Savings Planner
+export function validateMonthlyIncome(amount) {
+  const numericAmount = Number(amount);
+  if (amount === '' || amount === null || Number.isNaN(numericAmount) || numericAmount <= 0) {
+    return 'Please enter a monthly salary greater than 0.';
+  }
+  if (numericAmount > 100000000) {
+    return 'Monthly salary amount is too large.';
+  }
+  return '';
+}
+
+// Validate savings goal amount (0 clears the goal)
+export function validateSavingsGoal(amount) {
+  const numericAmount = Number(amount);
+  if (amount === '' || amount === null || Number.isNaN(numericAmount) || numericAmount < 0) {
+    return 'Please enter a valid savings goal (0 or more).';
+  }
+  if (numericAmount > 100000000) {
+    return 'Savings goal amount is too large.';
+  }
+  return '';
+}
+
+// Validate a savings deposit or withdrawal form
+export function validateSavingsForm(
+  { type, amount, date, description },
+  { maxDeposit = Infinity, maxWithdrawal = Infinity } = {}
+) {
+  const errors = {};
+
+  if (type !== 'deposit' && type !== 'withdrawal') {
+    errors.type = 'Please select Deposit or Withdrawal.';
+  }
+
+  const numericAmount = Number(amount);
+  if (amount === '' || amount === null || Number.isNaN(numericAmount) || numericAmount <= 0) {
+    errors.amount = 'Please enter an amount greater than 0.';
+  } else if (numericAmount > 100000000) {
+    errors.amount = 'Amount is too large.';
+  } else if (type === 'withdrawal' && numericAmount > maxWithdrawal) {
+    errors.amount = `Insufficient savings balance. Maximum you can withdraw is ${maxWithdrawal.toFixed(2)}.`;
+  } else if (type === 'deposit' && numericAmount > maxDeposit) {
+    errors.amount = `Insufficient available balance for this month. Maximum you can deposit is ${Math.max(maxDeposit, 0).toFixed(2)}.`;
+  }
+
+  if (!date) {
+    errors.date = 'Please select a date.';
+  }
+
+  if (!description || !description.trim()) {
+    errors.description = 'Please enter a short description.';
+  } else if (description.trim().length > 120) {
+    errors.description = 'Description must be 120 characters or less.';
+  }
+
+  return errors;
+}

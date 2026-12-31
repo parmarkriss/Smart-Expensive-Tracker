@@ -10,6 +10,7 @@ import DashboardPage from './pages/DashboardPage';
 import InsightsPage from './pages/InsightsPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import SavingsPlannerPage from './pages/SavingsPlannerPage';
 import SettingsPage from './pages/SettingsPage';
 import TransactionsPage from './pages/TransactionsPage';
 
@@ -36,6 +37,7 @@ export default function App() {
                 <Route path="/dashboard" element={<DashboardPage />} />
                 <Route path="/transactions" element={<TransactionsPage />} />
                 <Route path="/budgets" element={<BudgetsPage />} />
+                <Route path="/savings-planner" element={<SavingsPlannerPage />} />
                 <Route path="/analytics" element={<AnalyticsPage />} />
                 <Route path="/insights" element={<InsightsPage />} />
                 <Route path="/settings" element={<SettingsPage />} />
