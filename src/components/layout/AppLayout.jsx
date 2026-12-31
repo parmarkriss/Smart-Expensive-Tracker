@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import ChatbotWidget from '../chatbot/ChatbotWidget';
 import Toast from '../common/Toast';
 import Navbar from './Navbar';
 import Sidebar from './Sidebar';
@@ -36,7 +35,6 @@ export default function AppLayout() {
       </div>
 
       <Toast />
-      <ChatbotWidget />
     </div>
   );
 }

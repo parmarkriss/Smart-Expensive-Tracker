@@ -228,33 +228,19 @@ const percentage = (spent / limit) * 100; // (4000 / 5000) * 100 = 80%
 # 1. Install dependencies
 npm install
 
-# 2. Configure the AI Assistant backend (copy .env.example to .env and add your Gemini API key)
-cp .env.example .env
-
-# 3. Start the backend API server (Terminal 1 — runs on http://localhost:3001)
-npm run server
-
-# 4. Start the frontend development server (Terminal 2 — runs on http://localhost:5173)
+# 2. Start the development server
 npm run dev
 
-# 5. Create a production build
+# 3. Create a production build
 npm run build
 
-# 6. Preview the production build locally
+# 4. Preview the production build locally
 npm run preview
 ```
 
-### AI Assistant (Google Gemini API) Setup
+### Vercel Deployment
 
-The embedded **SmartExpense Assistant** uses the official **Google GenAI SDK (`@google/genai`)** through a secure Express backend ([server/index.js](./server/index.js)) so your API key is **never exposed** to the browser:
-
-- **Knowledge Base:** [server/knowledgeBase.js](./server/knowledgeBase.js) documents every actual page, button, category, chart, setting, and limitation of this app.
-- **Environment variables (`.env`):**
-  - `GEMINI_API_KEY` — Your Google Gemini API key from Google AI Studio (server-side only; never prefix with `VITE_`).
-  - `GEMINI_MODEL` — Optional eligible free-tier model name (default: `gemini-3.5-flash-lite`).
-  - `PORT` — Optional backend port (default: `3001`).
-- **Security:** Includes strict role/length validation, `50kb` payload limit, and IP-based rate limiting (20 requests/minute).
-- **Proxy:** [vite.config.js](./vite.config.js) proxies `/api/*` requests to `http://localhost:3001` during development.
+This is a frontend-only Vite + React single-page application. A `vercel.json` rewrite configuration is included so client-side routes (like `/dashboard`, `/transactions`, `/budgets`, `/analytics`, `/insights`, and `/settings`) work cleanly on direct page load and browser refresh. No environment variables are required.
 
 ---
 

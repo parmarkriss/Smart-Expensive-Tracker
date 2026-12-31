@@ -22,7 +22,7 @@ export default function Toast() {
   }
 
   return (
-    <div className="fixed right-5 bottom-22 z-50 max-w-sm">
+    <div className="fixed right-4 bottom-4 z-50 max-w-sm">
       <div
         className={`flex items-center gap-3 rounded-xl border px-4 py-3 shadow-lg backdrop-blur-xs ${styles}`}
         role="status"
