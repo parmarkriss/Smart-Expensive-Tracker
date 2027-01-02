@@ -5,6 +5,7 @@ import {
   Bell,
   CheckCheck,
   Info,
+  LogOut,
   Menu,
   Moon,
   Sun,
@@ -26,7 +27,7 @@ const PAGE_TITLES = {
   '/settings': 'Profile & Settings',
 };
 
-export default function Navbar({ onOpenMobileMenu }) {
+export default function Navbar({ onOpenMobileMenu, onLogout }) {
   const location = useLocation();
   const { currentUser } = useAuth();
   const { theme, toggleTheme } = useTheme();
@@ -57,29 +58,29 @@ export default function Navbar({ onOpenMobileMenu }) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90 sm:px-6">
-      <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 sm:gap-3 sm:px-6">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         <button
           type="button"
           onClick={onOpenMobileMenu}
-          className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:hidden"
+          className="shrink-0 rounded-lg p-1.5 text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 sm:p-2 lg:hidden"
           aria-label="Open navigation menu"
         >
           <Menu className="h-5 w-5" />
         </button>
 
-        <div>
-          <h1 className="text-lg font-semibold text-slate-900 dark:text-white">
+        <div className="min-w-0">
+          <h1 className="truncate text-base font-semibold text-slate-900 dark:text-white sm:text-lg">
             {pageTitle}
           </h1>
-          <p className="hidden text-xs text-slate-500 dark:text-slate-400 sm:block">
+          <p className="hidden truncate text-xs text-slate-500 dark:text-slate-400 sm:block">
             Welcome back, {currentUser?.name?.split(' ')[0] || 'User'}
           </p>
         </div>
       </div>
 
-      {/* Right side actions: Currency switcher, Dark Mode toggle, Notifications */}
-      <div className="flex items-center gap-2 sm:gap-3">
+      {/* Right side actions: Currency switcher, Dark Mode toggle, Notifications, Logout */}
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
         {/* Currency selector */}
         <div
           className="flex items-center rounded-xl border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-slate-800"
@@ -89,24 +90,28 @@ export default function Navbar({ onOpenMobileMenu }) {
           <button
             type="button"
             onClick={() => setCurrency('INR')}
-            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+            aria-label="Indian Rupee (INR)"
+            className={`cursor-pointer rounded-lg px-2 py-1 text-xs font-semibold transition sm:px-2.5 ${
               currency === 'INR'
                 ? 'bg-white text-indigo-600 shadow-xs dark:bg-slate-900 dark:text-indigo-400'
                 : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
             }`}
           >
-            ₹ INR
+            <span className="sm:hidden">₹</span>
+            <span className="hidden sm:inline">₹ INR</span>
           </button>
           <button
             type="button"
             onClick={() => setCurrency('USD')}
-            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+            aria-label="US Dollar (USD)"
+            className={`cursor-pointer rounded-lg px-2 py-1 text-xs font-semibold transition sm:px-2.5 ${
               currency === 'USD'
                 ? 'bg-white text-indigo-600 shadow-xs dark:bg-slate-900 dark:text-indigo-400'
                 : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
             }`}
           >
-            $ USD
+            <span className="sm:hidden">$</span>
+            <span className="hidden sm:inline">$ USD</span>
           </button>
         </div>
 
@@ -114,7 +119,7 @@ export default function Navbar({ onOpenMobileMenu }) {
         <button
           type="button"
           onClick={toggleTheme}
-          className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 sm:h-9 sm:w-9"
           aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
         >
@@ -126,7 +131,7 @@ export default function Navbar({ onOpenMobileMenu }) {
           <button
             type="button"
             onClick={() => setIsNotifOpen((prev) => !prev)}
-            className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="relative flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 sm:h-9 sm:w-9"
             aria-label="Open notifications"
           >
             <Bell className="h-4 w-4" />
@@ -138,7 +143,7 @@ export default function Navbar({ onOpenMobileMenu }) {
           </button>
 
           {isNotifOpen && (
-            <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900">
+            <div className="fixed top-[4.25rem] right-3 left-3 z-30 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900 sm:absolute sm:top-auto sm:right-0 sm:left-auto sm:mt-2 sm:w-80">
               <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-slate-800">
                 <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                   Notifications
@@ -224,6 +229,18 @@ export default function Navbar({ onOpenMobileMenu }) {
             </div>
           )}
         </div>
+
+        {/* Accessible logout button visible on mobile, tablet, and desktop */}
+        <button
+          type="button"
+          onClick={onLogout}
+          aria-label="Log out"
+          title="Log out"
+          className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-500/30 dark:border-slate-700 dark:text-slate-300 dark:hover:border-rose-500/30 dark:hover:bg-rose-500/10 dark:hover:text-rose-400 sm:h-9 sm:w-9 md:w-auto md:gap-1.5 md:px-3"
+        >
+          <LogOut className="h-4 w-4 shrink-0" />
+          <span className="hidden text-xs font-semibold md:inline">Log out</span>
+        </button>
       </div>
     </header>
   );

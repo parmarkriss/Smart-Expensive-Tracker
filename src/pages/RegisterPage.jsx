@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import { validateRegisterForm } from '../utils/validation';
+import { normalizeEmail, validateRegisterForm } from '../utils/validation';
 
 export default function RegisterPage() {
   const { isAuthenticated, registerUser } = useAuth();
@@ -47,16 +47,23 @@ export default function RegisterPage() {
   function handleSubmit(event) {
     event.preventDefault();
 
-    const validationErrors = validateRegisterForm(formData);
+    const normalizedEmail = normalizeEmail(formData.email);
+    const normalizedData = {
+      ...formData,
+      name: formData.name.trim(),
+      email: normalizedEmail,
+    };
+
+    const validationErrors = validateRegisterForm(normalizedData);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
 
     const result = registerUser({
-      name: formData.name,
-      email: formData.email,
-      password: formData.password,
+      name: normalizedData.name,
+      email: normalizedData.email,
+      password: normalizedData.password,
     });
 
     if (!result.success) {
@@ -64,7 +71,7 @@ export default function RegisterPage() {
       return;
     }
 
-    navigate('/dashboard');
+    navigate('/dashboard', { replace: true });
   }
 
   return (
@@ -122,7 +129,7 @@ export default function RegisterPage() {
         </button>
 
         <div className="w-full max-w-md">
-          <div className="mb-8 flex items-center gap-2.5 lg:hidden">
+          <div className="mb-8 flex items-center gap-2.5 pr-12 lg:hidden">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white">
               <Wallet className="h-5 w-5" />
             </div>
@@ -194,6 +201,9 @@ export default function RegisterPage() {
                   onChange={handleChange}
                   placeholder="you@example.com"
                   autoComplete="email"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
                   className={`w-full rounded-xl border bg-white py-2.5 pr-4 pl-10 text-sm text-slate-900 outline-none transition focus:ring-2 dark:bg-slate-900 dark:text-white ${
                     errors.email
                       ? 'border-rose-400 focus:ring-rose-500/20'

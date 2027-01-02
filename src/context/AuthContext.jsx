@@ -6,6 +6,7 @@ import {
   saveToStorage,
   STORAGE_KEYS,
 } from '../utils/storage';
+import { normalizeEmail } from '../utils/validation';
 
 // IMPORTANT LEARNING NOTE:
 // This is simple frontend-only authentication stored in localStorage for learning
@@ -19,21 +20,31 @@ function getSafeUser(user) {
   return {
     id: user.id,
     name: user.name,
-    email: user.email,
+    email: normalizeEmail(user.email),
     createdAt: user.createdAt,
   };
 }
 
+// Normalize email addresses on any existing records loaded from localStorage
+function loadNormalizedUsers() {
+  const savedUsers = loadFromStorage(STORAGE_KEYS.USERS, []);
+  if (!Array.isArray(savedUsers)) return [];
+  return savedUsers.map((user) => ({
+    ...user,
+    email: normalizeEmail(user?.email),
+  }));
+}
+
 export function AuthProvider({ children }) {
   // List of all registered users (saved in localStorage)
-  const [users, setUsers] = useState(() => loadFromStorage(STORAGE_KEYS.USERS, []));
+  const [users, setUsers] = useState(loadNormalizedUsers);
 
   // Currently logged-in user (restored on page refresh using saved user ID)
   const [currentUser, setCurrentUser] = useState(() => {
     const savedUserId = loadFromStorage(STORAGE_KEYS.CURRENT_USER_ID, null);
     if (!savedUserId) return null;
 
-    const savedUsers = loadFromStorage(STORAGE_KEYS.USERS, []);
+    const savedUsers = loadNormalizedUsers();
     const matchedUser = savedUsers.find((user) => user.id === savedUserId);
     return getSafeUser(matchedUser);
   });
@@ -45,20 +56,22 @@ export function AuthProvider({ children }) {
 
   // Register a new user with a unique ID
   function registerUser({ name, email, password }) {
-    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedEmail = normalizeEmail(email);
 
-    // Prevent duplicate email registrations
-    const existingUser = users.find((user) => user.email === normalizedEmail);
+    // Prevent duplicate email registrations (case-insensitive, trimmed)
+    const existingUser = users.find(
+      (user) => normalizeEmail(user.email) === normalizedEmail
+    );
     if (existingUser) {
       return {
         success: false,
-        message: 'An account with this email already exists. Please log in.',
+        message: 'An account with this email already exists. Please sign in instead.',
       };
     }
 
     const newUser = {
       id: createUniqueId('user'),
-      name: name.trim(),
+      name: String(name ?? '').trim(),
       email: normalizedEmail,
       password, // Stored in plain text ONLY because this is a frontend-only learning project
       createdAt: new Date().toISOString(),
@@ -75,15 +88,17 @@ export function AuthProvider({ children }) {
     return { success: true, user: getSafeUser(newUser) };
   }
 
-  // Log in an existing user by matching email and password
+  // Log in an existing user by matching normalized email and password
   function loginUser({ email, password }) {
-    const normalizedEmail = email.trim().toLowerCase();
-    const matchedUser = users.find((user) => user.email === normalizedEmail);
+    const normalizedEmail = normalizeEmail(email);
+    const matchedUser = users.find(
+      (user) => normalizeEmail(user.email) === normalizedEmail
+    );
 
     if (!matchedUser) {
       return {
         success: false,
-        message: 'No account found with this email. Please register first.',
+        message: 'No account found with this email. Please create an account first.',
       };
     }
 
@@ -92,6 +107,15 @@ export function AuthProvider({ children }) {
         success: false,
         message: 'Incorrect password. Please try again.',
       };
+    }
+
+    // Ensure legacy saved user record is stored with normalized email
+    if (matchedUser.email !== normalizedEmail) {
+      const updatedUsers = users.map((user) =>
+        user.id === matchedUser.id ? { ...user, email: normalizedEmail } : user
+      );
+      setUsers(updatedUsers);
+      saveToStorage(STORAGE_KEYS.USERS, updatedUsers);
     }
 
     saveToStorage(STORAGE_KEYS.CURRENT_USER_ID, matchedUser.id);

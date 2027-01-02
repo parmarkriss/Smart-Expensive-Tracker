@@ -1,26 +1,33 @@
 // Simple validation helper functions for authentication, transactions, and budgets.
 // Each function returns an object of errors (empty object means valid).
 
+// Normalize email consistently across validation, registration, and login
+export function normalizeEmail(email) {
+  return String(email ?? '').trim().toLowerCase();
+}
+
 // Check if an email has a basic valid format like name@example.com
 export function isValidEmail(email) {
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailPattern.test(email.trim());
+  return emailPattern.test(normalizeEmail(email));
 }
 
 // Validate registration form fields
 export function validateRegisterForm({ name, email, password, confirmPassword }) {
   const errors = {};
+  const trimmedName = String(name ?? '').trim();
+  const normalizedEmail = normalizeEmail(email);
 
-  if (!name.trim()) {
+  if (!trimmedName) {
     errors.name = 'Please enter your full name.';
-  } else if (name.trim().length < 2) {
+  } else if (trimmedName.length < 2) {
     errors.name = 'Name must be at least 2 characters.';
   }
 
-  if (!email.trim()) {
+  if (!normalizedEmail) {
     errors.email = 'Please enter your email address.';
-  } else if (!isValidEmail(email)) {
-    errors.email = 'Please enter a valid email address.';
+  } else if (!isValidEmail(normalizedEmail)) {
+    errors.email = 'Please enter a valid email address (for example, name@example.com).';
   }
 
   if (!password) {
@@ -41,11 +48,12 @@ export function validateRegisterForm({ name, email, password, confirmPassword })
 // Validate login form fields
 export function validateLoginForm({ email, password }) {
   const errors = {};
+  const normalizedEmail = normalizeEmail(email);
 
-  if (!email.trim()) {
+  if (!normalizedEmail) {
     errors.email = 'Please enter your email address.';
-  } else if (!isValidEmail(email)) {
-    errors.email = 'Please enter a valid email address.';
+  } else if (!isValidEmail(normalizedEmail)) {
+    errors.email = 'Please enter a valid email address (for example, name@example.com).';
   }
 
   if (!password) {

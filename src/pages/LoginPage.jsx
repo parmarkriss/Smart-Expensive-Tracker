@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import { validateLoginForm } from '../utils/validation';
+import { normalizeEmail, validateLoginForm } from '../utils/validation';
 
 export default function LoginPage() {
   const { isAuthenticated, loginUser } = useAuth();
@@ -42,19 +42,24 @@ export default function LoginPage() {
   function handleSubmit(event) {
     event.preventDefault();
 
-    const validationErrors = validateLoginForm(formData);
+    const normalizedData = {
+      ...formData,
+      email: normalizeEmail(formData.email),
+    };
+
+    const validationErrors = validateLoginForm(normalizedData);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
 
-    const result = loginUser(formData);
+    const result = loginUser(normalizedData);
     if (!result.success) {
       setAuthError(result.message);
       return;
     }
 
-    navigate('/dashboard');
+    navigate('/dashboard', { replace: true });
   }
 
   return (
@@ -115,7 +120,7 @@ export default function LoginPage() {
         </button>
 
         <div className="w-full max-w-md">
-          <div className="mb-8 flex items-center gap-2.5 lg:hidden">
+          <div className="mb-8 flex items-center gap-2.5 pr-12 lg:hidden">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white">
               <Wallet className="h-5 w-5" />
             </div>
@@ -156,6 +161,9 @@ export default function LoginPage() {
                   onChange={handleChange}
                   placeholder="you@example.com"
                   autoComplete="email"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
                   className={`w-full rounded-xl border bg-white py-2.5 pr-4 pl-10 text-sm text-slate-900 outline-none transition focus:ring-2 dark:bg-slate-900 dark:text-white ${
                     errors.email
                       ? 'border-rose-400 focus:ring-rose-500/20'

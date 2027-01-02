@@ -203,7 +203,7 @@ export default function SavingsPlannerPage() {
   return (
     <div className="space-y-6">
       {/* Page Header & Actions */}
-      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+      <div className="flex flex-col justify-between gap-4 xl:flex-row xl:items-center">
         <div>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
             Monthly Savings Planner
@@ -213,7 +213,7 @@ export default function SavingsPlannerPage() {
           </p>
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-2.5 lg:flex-nowrap">
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5 xl:flex-nowrap">
           <input
             type="month"
             value={selectedMonth}

@@ -101,7 +101,7 @@ export default function InsightsPage() {
       </div>
 
       {/* Month snapshot strip */}
-      <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-r from-indigo-600 to-indigo-700 p-6 text-white shadow-sm">
+      <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-r from-indigo-600 to-indigo-700 p-5 text-white shadow-sm sm:p-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="flex items-start gap-3.5">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 backdrop-blur-xs">
@@ -117,7 +117,7 @@ export default function InsightsPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-4 border-t border-white/15 pt-4 md:border-t-0 md:pt-0">
+          <div className="grid grid-cols-1 gap-3 border-t border-white/15 pt-4 sm:grid-cols-3 sm:gap-4 md:border-t-0 md:pt-0">
             <div>
               <p className="text-xs text-indigo-200">Income</p>
               <p className="mt-0.5 text-base font-bold tabular-nums">

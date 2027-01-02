@@ -193,7 +193,7 @@ export default function SettingsPage() {
               />
             </div>
 
-            <div className="rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600 dark:bg-slate-800/60 dark:text-slate-400">
+            <div className="break-all rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600 dark:bg-slate-800/60 dark:text-slate-400">
               Account ID: <code className="font-mono">{currentUser?.id}</code>
             </div>
 
